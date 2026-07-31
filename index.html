@@ -20,23 +20,24 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="عيادات السروري لطب وجراحة الأسنان | صنعاء">
 <meta property="og:description" content="خدمات متكاملة في زراعة وتجميل وتقويم الأسنان بأحدث التقنيات وبإشراف نخبة من الأطباء.">
-<meta property="og:image" content="https://yourwebsite.com/images/og-image.jpg"> <!-- استبدل الرابط برابط صورة العيادة أو الشعار -->
-<meta property="og:url" content="https://yourwebsite.com">
+<meta property="og:image" content="all/img/Logo.png"> <!-- استبدل الرابط برابط صورة العيادة أو الشعار -->
+<meta property="og:url" content="https://al-sorori.vercel.app/">
 <meta property="og:locale" content="ar_AR">
 <meta property="og:site_name" content="عيادات السروري لطب الأسنان">
 <!-- وسوم منصة إكس / تويتر (Twitter Cards) -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="عيادات السروري لطب وجراحة الأسنان | صنعاء">
 <meta name="twitter:description" content="خدمات متكاملة في زراعة وتجميل وتقويم الأسنان بأحدث التقنيات وبإشراف نخبة من الأطباء.">
-<meta name="twitter:image" content="https://yourwebsite.com/images/og-image.jpg">
+<meta name="twitter:image" content="all/img/Logo.png">
 <!-- وسوم إضافية للتحسين والتوافق -->
-<link rel="canonical" href="https://yourwebsite.com">
+<link rel="canonical" href="https://al-sorori.vercel.app/">
 <meta name="theme-color" content="#0284c7"> 
 <!-- لون الهيدر في متصفحات الجوال -->
 
   <!-- Google Fonts: Cairo -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
   <link rel="icon" href="all/img/Logo.png" type="image/png">
   <!-- Tailwind CSS CDN -->
@@ -57,7 +58,24 @@
       }
     }
   </script>
-
+<head>
+    <meta charset="UTF-8">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              gold: '#D4AF37',
+            },
+            fontFamily: {
+              diwani: ['"Aref Ruqaa"', 'serif'],
+            }
+          }
+        }
+      }
+    </script>
+</head>
   <!-- FontAwesome Icons -->
   <link rel="stylesheet" href="all/css/all.min.css"/>
   <link rel="stylesheet" href="all/css/style.css"/>
@@ -141,7 +159,7 @@
         <div class="lg:col-span-7 space-y-6 text-center lg:text-right">
           <div class="inline-flex items-center gap-2 bg-slate-800/80 border border-slate-700/80 px-4 py-2 rounded-full text-gold text-xs sm:text-sm font-bold shadow-inner">
         <i class="fa-solid fa-wand-magic-sparkles"></i> 
-            <span>فرعنا الحديث في صنعاء يرحب بكم</span>
+            <span>فرعنا الحديث في عيادات السروري يرحب بكم</span>
           </div>
 
           <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black text-white leading-tight">
@@ -152,7 +170,7 @@
           </h1>
 
           <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
-            تحت إشراف الدكتور <strong class="text-white">وجدي السروري</strong> (ماجستير جراحة الفم والفكين) وكادر طبي محترف. نقدم أحدث حلول زراعة وتجميل الأسنان بأعلى معايير الجودة والتعقيم.
+            تحت إشراف الدكتور  <h3 class=""></h3> (ماجستير جراحة الفم والفكين) وكادر طبي محترف. نقدم أحدث حلول زراعة وتجميل الأسنان بأعلى معايير الجودة والتعقيم.
           </p>
 
           <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
@@ -209,8 +227,9 @@
 
 </div>     <div class="z-20 space-y-2">
                   <p class="text-gold font-bold text-sm">استشاري جراحة الفم والفكين</p>
-                  <h3 class="text-2xl font-black text-red">د. وجدي السروري</h3>
-                  <p class="text-green text-xs  leading-relaxed">
+<h3 class="text-2xl font-black text-gold font-diwani">
+    د. وجدي عزالدين السروري
+</h3>                  <p class="text-green text-xs  leading-relaxed">
                     خبرة عملية واسعة في الجراحة والزراعة والتجميل مع طاقم طبي عالي الكفاءة.
                   </p>
                 </div>
@@ -315,8 +334,8 @@
               </blockquote>
 
               <div class="pt-2">
-                <p class="font-bold text-navy text-sm">د. وجدي السروري</p>
-                <p class="text-xs text-teal font-semibold">استشاري جراحة الفم والفكين</p>
+                <p class="font-bold text-navy text-sm">د. وجدي عزالدين السروري</p>
+                <p class="text-xs text-teal font-semibold">أخصائي جراحة الفم والفكين</p>
               </div>
             </div>
           </div>
@@ -611,7 +630,6 @@
             </div>
           </div>
         </div>
-
       </div>
     </div>
   </section>
@@ -745,6 +763,8 @@
     </div>
   </footer>
   <!-- ================= JAVASCRIPT ================= -->
-  <script src="all/js/main.js"></script>
+<script src="https://cdn.tailwindcss.com"></script>
+
+<script src="all/js/main.js"></script>
 </body>
 </html>
