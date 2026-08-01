@@ -118,14 +118,6 @@
       }
       // عكس الحالة
       isImg1Visible = !isImg1Visible;
-    }, 3000); 
+    }, 5000); 
   });
-  module.exports = {
-  theme: {
-    extend: {
-      fontFamily: {
-        diwani: ['"Aref Ruqaa"', 'serif'], // أو اسم الخط الديواني المخصص
-      },
-    },
-  },
-}
+ 
