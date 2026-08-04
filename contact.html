@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مستوصف السروري الطبي - رعاية طبية متكاملة</title>
+    <!-- Tailwind CSS link - تأكد من تضمينه في مشروعك -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#0a192f',
+                        teal: '#00ced1',
+                        gold: '#fccb90',
+                        slate: {
+                            800: '#1e293b',
+                            900: '#0f172a',
+                            950: '#020617',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="all/css/all.min.css"/>
+    <!-- Google Fonts - Cairo -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Cairo', sans-serif; scroll-behavior: smooth; }
+        .bg-grid-white { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cg fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M100 0H0v100h100V0zM1 1h98v98H1V1z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); }
+    </style>
+</head>
+<body class="bg-white text-slate-900 overflow-x-hidden">
+
+<!-- ================= HEADER SECTION ================= -->
+<header class="fixed top-0 left-0 right-0 z-50 bg-navy/95 backdrop-blur-sm border-b border-slate-800 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-6">
+        
+        <!-- Logo & Name -->
+        <a href="#home" class="flex items-center gap-3.5 group shrink-0">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-teal to-cyan-500 flex items-center justify-center p-0.5 shadow-lg shadow-teal/20 group-hover:scale-105 transition-transform duration-300">
+                <img src="all/img/Logo.ico" alt="شعار مستوصف السروري" class="w-full h-full rounded-[14px] object-cover bg-white">
+            </div>
+            <div class="flex flex-col">
+                <span class="text-2xl font-black text-white tracking-tight">مستوصف <span class="text-teal">السروري</span></span>
+                <span class="text-xs text-gold/90 font-medium -mt-1">النموذجي - رعاية طبية متكاملة</span>
+            </div>
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <nav class="hidden lg:flex items-center gap-1">
+            <a href="1.html" class="text-slate-300 hover:text-white hover:bg-white/5 px-4 py-2 rounded-full font-semibold text-sm transition-all">الرئيسية</a>
+            <a href="1.html" class="text-slate-300 hover:text-white hover:bg-white/5 px-4 py-2 rounded-full font-semibold text-sm transition-all">عن المستوصف</a>
+            <a href="1.html" class="text-slate-300 hover:text-white hover:bg-white/5 px-4 py-2 rounded-full font-semibold text-sm transition-all">خدماتنا</a>
+            <a href="#"  class="text-slate-300 hover:text-white hover:bg-white/5 px-4 py-2 rounded-full font-semibold text-sm transition-all">تواصل معنا</a>
+        </nav>
+
+        <!-- CTA Action Buttons -->
+        <div class="hidden md:flex items-center gap-3">
+            <a href="#" class="group flex items-center gap-2.5 bg-gradient-to-r from-sky-400 to-cyan-500 hover:from-sky-500 hover:to-cyan-600 text-white px-6 py-3 rounded-full font-bold text-sm shadow-lg shadow-sky-400/25 transition-all transform hover:-translate-y-0.5">
+                <i class="fa-regular fa-calendar-check text-lg group-hover:rotate-12 transition-transform"></i>
+                <span>حجز موعد</span>
+            </a>
+            
+            <button onclick="openWhatsappModal()" class="flex items-center justify-center w-12 h-12 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 rounded-full hover:bg-emerald-500 hover:text-white transition-all shadow-inner">
+                <i class="fa-brands fa-whatsapp text-2xl"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="menu-btn" class="lg:hidden text-slate-300 hover:text-white text-3xl focus:outline-none p-2 rounded-lg hover:bg-slate-800 transition-colors">
+            <i class="fa-solid fa-bars-staggered"></i>
+        </button>
+    </div>
+
+    <!-- Mobile Drawer Nav (JS required for toggle) -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-navy border-t border-slate-800 px-6 py-8 space-y-5 shadow-2xl overflow-y-auto max-h-[calc(100vh-80px)]">
+             <a href="1.html" class="text-slate-300 hover:text-white hover:bg-white/5 px-4 py-2 rounded-full font-semibold text-sm transition-all">الرئيسية</a>
+            <a href="1.html" class="text-slate-300 hover:text-white hover:bg-white/5 px-4 py-2 rounded-full font-semibold text-sm transition-all">عن المستوصف</a>
+            <a href="1.html" class="text-slate-300 hover:text-white hover:bg-white/5 px-4 py-2 rounded-full font-semibold text-sm transition-all">خدماتنا</a>
+            <a href="#"  class="text-slate-300 hover:text-white hover:bg-white/5 px-4 py-2 rounded-full font-semibold text-sm transition-all">تواصل معنا</a>
+       
+        <div class="pt-6 space-y-4">
+            <a href="contact.html"  target="_blank"class="flex items-center justify-center gap-3 w-full bg-gradient-to-r from-sky-400 to-cyan-500 text-white py-4 rounded-xl font-bold text-center shadow-lg">
+                <i class="fa-regular fa-calendar-check text-xl"></i>
+                <span>احجز موعدك الآن</span>
+            </a>
+            <button onclick="openWhatsappModal()" class="flex items-center justify-center gap-3 w-full bg-emerald-600 hover:bg-emerald-700 text-white py-4 rounded-xl font-bold text-center transition-colors">
+                <i class="fa-brands fa-whatsapp text-2xl"></i>
+                <span>استشارة سريعة عبر الواتساب</span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<body class="bg-white text-slate-900">
+
+    <!-- ================= CONTACT & BOOKING SECTION ================= -->
+    <section id="contact" class="py-24 bg-white relative overflow-hidden">
+        
+        <!-- Decorative subtle background elements -->
+        <div class="absolute inset-0 bg-slate-50 opacity-50 [mask-image:linear-gradient(0deg,#fff,rgba(255,255,255,0.6))]"></div>
+        <div class="absolute -bottom-10 -left-10 w-64 h-64 bg-teal/5 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-10">
+            
+            <!-- Section Title -->
+            <div class="text-center mb-16">
+                <div class="inline-flex items-center gap-3 bg-teal/10 text-teal px-5 py-2.5 rounded-full text-sm font-bold shadow-inner border border-teal/20">
+                    <i class="fa-solid fa-calendar-check text-lg"></i>
+                    <span>نهتم بوقتكم وصحتكم</span>
+                </div>
+                <h2 class="text-4xl sm:text-5xl font-black text-navy mt-6 leading-tight">
+                    تواصل معنا أو <span class="text-teal">احجز موعدك</span>
+                </h2>
+                <p class="text-slate-600 text-lg sm:text-xl max-w-3xl leading-relaxed mx-auto mt-4">
+                    نحن هنا للإجابة على استفساراتكم وتسهيل عملية حجز مواعيدكم الطبية في مستوصف السروري.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-12 items-start">
+                
+                <!-- Left Side: Contact Information -->
+                <div class="lg:col-span-5 bg-navy text-white p-10 rounded-3xl shadow-2xl space-y-10 relative overflow-hidden group">
+                    <!-- Background decoration for the dark card -->
+                    <div class="absolute inset-0 bg-white/5 opacity-10 group-hover:opacity-20 transition-opacity"></div>
+                    <div class="absolute -top-10 -right-10 w-40 h-40 bg-gold/10 rounded-full blur-3xl pointer-events-none"></div>
+
+                    <h3 class="text-2xl font-black border-b border-white/10 pb-5 relative z-10">معلومات التواصل المباشر</h3>
+                    
+                    <div class="space-y-8 relative z-10">
+                        <!-- Contact Item -->
+                        <div class="flex items-start gap-5 hover:-translate-y-1 transition-transform">
+                            <div class="w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-gold text-2xl shrink-0">
+                                <i class="fa-solid fa-map-location-dot"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-lg text-white">العنوان الرئيسي</p>
+                                <p class="text-slate-300 text-sm">اليمن - مدينة الشرق / أنس - الشارع العام</p>
+                            </div>
+                        </div>
+
+                        <!-- Contact Item -->
+                        <div class="flex items-start gap-5 hover:-translate-y-1 transition-transform">
+                            <div class="w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-teal text-2xl shrink-0">
+                                <i class="fa-solid fa-phone-volume"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-lg text-white">أرقام التواصل</p>
+                                <p class="text-slate-300 text-sm dir-ltr">06-XXXXXX / 77XXXXXXX</p>
+                            </div>
+                        </div>
+
+                        <!-- Contact Item -->
+                        <div class="flex items-start gap-5 hover:-translate-y-1 transition-transform">
+                            <div class="w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-gold text-2xl shrink-0">
+                                <i class="fa-brands fa-whatsapp"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-lg text-white">واتساب الطوارئ/الحجز</p>
+                                <p class="text-slate-300 text-sm dir-ltr">77XXXXXXX</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Subtle Working Hours -->
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-6 text-center relative z-10">
+                        <i class="fa-solid fa-clock text-gold/80 text-xl mb-2 block"></i>
+                        <p class="text-white font-bold text-sm">ساعات العمل (الفروع العامة)</p>
+                        <p class="text-slate-300 text-xs">السبت - الخميس: 9:00 ص - 9:00 م</p>
+                        <p class="text-emerald-400 text-xs font-bold mt-1">* الطوارئ: 24 ساعة</p>
+                    </div>
+                </div>
+
+                <!-- Right Side: Booking Form -->
+                <div class="lg:col-span-7 bg-white border border-slate-100 p-10 rounded-3xl shadow-xl hover:border-teal/20 transition-colors">
+                    <h3 class="text-2xl font-black text-navy mb-1.5">نموذج حجز موعد</h3>
+                    <p class="text-slate-600 text-sm mb-8">املأ النموذج أدناه بدقة، وسيقوم فريقنا بالتواصل معكم لتأكيد الموعد.</p>
+                    
+                    <form action="#" method="POST" class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <!-- Name input -->
+                            <div>
+                                <label for="name" class="block text-sm font-bold text-navy mb-2">الاسم الكامل *</label>
+                                <input type="text" id="name" name="name" required placeholder="أدخل اسم المريض الثلاثي" class="w-full bg-slate-50 border border-slate-200 rounded-xl py-3.5 px-5 text-sm focus:outline-none focus:border-teal focus:ring-1 focus:ring-teal/20 transition-colors">
+                            </div>
+                            <!-- Phone input -->
+                            <div>
+                                <label for="phone" class="block text-sm font-bold text-navy mb-2">رقم الهاتف *</label>
+                                <input type="tel" id="phone" name="phone" required placeholder="7XXXXXXX" class="w-full bg-slate-50 border border-slate-200 rounded-xl py-3.5 px-5 text-sm dir-ltr text-right focus:outline-none focus:border-teal focus:ring-1 focus:ring-teal/20 transition-colors">
+                            </div>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <!-- Date input -->
+                            <div>
+                                <label for="date" class="block text-sm font-bold text-navy mb-2">تاريخ الموعد المفضل *</label>
+                                <input type="date" id="date" name="date" required class="w-full bg-slate-50 border border-slate-200 rounded-xl py-3.5 px-5 text-sm focus:outline-none focus:border-teal focus:ring-1 focus:ring-teal/20 transition-colors">
+                            </div>
+                            <!-- Time input -->
+                            <div>
+                                <label for="time" class="block text-sm font-bold text-navy mb-2">الوقت المفضل *</label>
+                                <select id="time" name="time" required class="w-full bg-slate-50 border border-slate-200 rounded-xl py-3.5 px-5 text-sm focus:outline-none focus:border-teal focus:ring-1 focus:ring-teal/20 transition-colors text-slate-500">
+                                    <option value="" disabled selected>اختر الفترة</option>
+                                    <option value="morning">صباحاً (9 - 12)</option>
+                                    <option value="afternoon">ظهراً (12 - 4)</option>
+                                    <option value="evening">مساءً (4 - 9)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <!-- Type of Appointment - هام جداً -->
+                            <div>
+                                <label for="booking_type" class="block text-sm font-bold text-navy mb-2">نوع الحجز / التخصص *</label>
+                                <div class="relative">
+                                    <select id="booking_type" name="booking_type" required class="w-full bg-slate-50 border border-slate-200 rounded-xl py-3.5 px-5 text-sm focus:outline-none focus:border-teal focus:ring-1 focus:ring-teal/20 transition-colors text-slate-500 appearance-none">
+                                        <option value="" disabled selected>اختر نوع الخدمة</option>
+                                        <optgroup label="خدمات الأسنان">
+                                            <option value="dental_checkup">كشف أسنان عام</option>
+                                            <option value="dental_surgery">جراحة فم وفكين</option>
+                                            <option value="dental_implants">زراعة أسنان</option>
+                                            <option value="orthodontics">تقويم أسنان</option>
+                                        </optgroup>
+                                        <optgroup label="العيادات العامة">
+                                            <option value="general_medicine">باطنية عامة</option>
+                                            <option value="pediatrics">عيادة الأطفال</option>
+                                            <option value="obstetrics">نساء وولادة</option>
+                                        </optgroup>
+                                    </select>
+                                    <i class="fa-solid fa-chevron-down absolute top-1/2 left-5 -translate-y-1/2 text-slate-400 pointer-events-none text-xs"></i>
+                                </div>
+                            </div>
+                            <!-- Branch selection -->
+                            <div>
+                                <label for="branch" class="block text-sm font-bold text-navy mb-2">الفرع المطلوب *</label>
+                                <div class="relative">
+                                    <select id="branch" name="branch" required class="w-full bg-slate-50 border border-slate-200 rounded-xl py-3.5 px-5 text-sm focus:outline-none focus:border-teal focus:ring-1 focus:ring-teal/20 transition-colors text-slate-500 appearance-none">
+                                        <option value="branch_sharq" selected>مدينة الشرق (الرئيسي)</option>
+                                        <option value="branch_sanaa">صنعاء (فرع)</option>
+                                    </select>
+                                    <i class="fa-solid fa-chevron-down absolute top-1/2 left-5 -translate-y-1/2 text-slate-400 pointer-events-none text-xs"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Message textarea -->
+                        <div>
+                            <label for="message" class="block text-sm font-bold text-navy mb-2">ملاحظات إضافية (اختياري)</label>
+                            <textarea id="message" name="message" rows="3" placeholder="أكتب أي ملاحظات أو أعراض تشعر بها..." class="w-full bg-slate-50 border border-slate-200 rounded-xl py-3.5 px-5 text-sm focus:outline-none focus:border-teal focus:ring-1 focus:ring-teal/20 transition-colors"></textarea>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="pt-2">
+                            <button type="submit" class="w-full flex items-center justify-center gap-3 bg-gradient-to-r from-teal to-cyan-600 hover:from-teal/90 hover:to-cyan-700 text-white px-8 py-4 rounded-xl font-black text-lg shadow-xl shadow-teal/20 transition-all transform hover:-translate-y-1 hover:shadow-teal/30 group">
+                                <i class="fa-solid fa-paper-plane group-hover:rotate-12 transition-transform"></i>
+                                <span>إرسال طلب الحجز</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </section>
+  <!-- ================= FOOTER ================= -->
+  <footer class="bg-slate-950 text-slate-400 py-12 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-3">
+           <!-- Logo & Name -->
+        <a href="#home" class="flex items-center gap-3.5 group shrink-0">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-teal to-cyan-500 flex items-center justify-center p-0.5 shadow-lg shadow-teal/20 group-hover:scale-105 transition-transform duration-300">
+                <img src="all/img/Logo.ico" alt="شعار مستوصف السروري" class="w-full h-full rounded-[14px] object-cover bg-white">
+            </div>
+            <div class="flex flex-col">
+                <span class="text-2xl font-black text-white tracking-tight">مستوصف <span class="text-teal">السروري</span></span>
+                <span class="text-xs text-gold/90 font-medium -mt-1">النموذجي - رعاية طبية متكاملة</span>
+            </div>
+        </a>
+</div>
+        <div class="flex items-center gap-6 text-sm font-semibold">
+      <a href="#home" class="text-slate-300 hover:text-white hover:bg-white/5 px-4 py-2 rounded-full font-semibold text-sm transition-all">الرئيسية</a>
+            <a href="#about" class="text-slate-300 hover:text-white hover:bg-white/5 px-4 py-2 rounded-full font-semibold text-sm transition-all">عن المستوصف</a>
+            <a href="#services" class="text-slate-300 hover:text-white hover:bg-white/5 px-4 py-2 rounded-full font-semibold text-sm transition-all">خدماتنا</a>
+            <a href="contact.html"  target="_blank"class="text-slate-300 hover:text-white hover:bg-white/5 px-4 py-2 rounded-full font-semibold text-sm transition-all">تواصل معنا</a>
+              </div>
+
+        <div class="flex items-center gap-4">
+          <a href="https://youtube.com/Dr.wes.office" target="_blank" class="w-10 h-10 rounded-full bg-slate-900 border border-slate-800 flex items-center justify-center hover:text-white hover:border-teal transition-all">
+            <i class="fa-brands fa-youtube"></i>          
+          </a>
+          <a href="https://gmail.com/dr.wes.teeth@gmail.com" target="_blank" class="w-10 h-10 rounded-full bg-slate-900 border border-slate-800 flex items-center justify-center hover:text-white hover:border-teal transition-all">
+            <i class="fa-brands fa-google"></i>
+          </a>
+          <a href="https://x.com/drwesoffice" target="_blank" class="w-10 h-10 rounded-full bg-slate-900 border border-slate-800 flex items-center justify-center hover:text-white hover:border-teal transition-all">
+          <i class="fa-brands fa-x-twitter"></i>
+          </a>
+          <a href="https://tiktok.com/@drwes.office" target="_blank" class="w-10 h-10 rounded-full bg-slate-900 border border-slate-800 flex items-center justify-center hover:text-white hover:border-teal transition-all">
+            <i class="fa-brands fa-tiktok"></i>          
+          </a>
+        
+             <a href="https://instagram.com/drwes.office" target="_blank" class="w-10 h-10 rounded-full bg-slate-900 border border-slate-800 flex items-center justify-center hover:text-white hover:border-teal transition-all">
+            <i class="fa-brands fa-instagram text-lg"></i>
+          </a>
+          <a href="https://www.facebook.com/profile.php?id=61588794252305" target="_blank" class="w-10 h-10 rounded-full bg-slate-900 border border-slate-800 flex items-center justify-center hover:text-white hover:border-teal transition-all">
+            <i class="fa-brands fa-facebook-f text-lg"></i>
+          </a>
+          <a href="https://threads.com/drwes.office" target="_blank" class="w-10 h-10 rounded-full bg-slate-900 border border-slate-800 flex items-center justify-center hover:text-white hover:border-teal transition-all">
+           <i class="fa-brands fa-threads"></i>
+          </a>
+       
+        </div>
+      </div>
+
+      <div class="text-center text-xs text-slate-500 border-t border-slate-900 pt-8">
+        &copy; 2026 . جميع الحقوق محفوظة <a href="https://profile-ahmed-alsorori.vercel.app/" target="_blank" class="hover:text-white transition-colors">صنعاء-AhmedAL-Sorori السروري </a>.
+      </div>
+    </div>
+  </footer>
+  <!-- ================= JAVASCRIPT ================= -->
+  <script src="all/js/main.js"></script>
+</body>
+</html>

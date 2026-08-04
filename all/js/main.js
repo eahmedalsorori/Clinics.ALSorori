@@ -46,7 +46,7 @@
       const pain = document.querySelector('input[name="pain"]:checked')?.value || "غير محدد";
       const notes = document.getElementById('wa-notes').value;
      if(branch === "1"){
-      let phone = "967777702150"; // رقم فرع مدينة الشرق
+      let phone = "967777702150"; // رقم  مدينة الشرق
      }else if(branch === "2"){
       let phone = "967776776652"; // رقم فرع صنعاء
      }else if(branch ==="3"){
