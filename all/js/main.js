@@ -18,7 +18,9 @@
     const waModal = document.getElementById('whatsapp-modal');
 
     function openWhatsappModal() {
+    
       waModal.classList.remove('hidden');
+    
       // Hide mobile drawer if open
       mobileMenu.classList.add('hidden');
     }
@@ -40,15 +42,24 @@
       
       const name = document.getElementById('wa-name').value;
       const service = document.getElementById('wa-service').value;
+      const branch = document.getElementById('wa-branch').value;
       const pain = document.querySelector('input[name="pain"]:checked')?.value || "غير محدد";
       const notes = document.getElementById('wa-notes').value;
-
-      const phone = "967776776652"; // رقم العيادة
+     if(branch === "1"){
+      let phone = "967777702150"; // رقم فرع مدينة الشرق
+     }else if(branch === "2"){
+      let phone = "967776776652"; // رقم فرع صنعاء
+     }else if(branch ==="3"){
+      let phone ="967783148613"; // فرع عتمة الحكومة 
+     }else if(branch ==="3"){
+      let phone ="967774854555"; // فرع عتمة الميدان 
+     }
 
       // Message Template
       let text = `مرحباً عيادات السروري لطب الأسنان 👋🏼\nأرغب في حجز موعد مستعجل:\n\n`;
       text += `👤 *الاسم:* ${name}\n`;
       text += `🦷 *نوع الحجز:* ${service}\n`;
+      text += `📍 *الفرع:* ${branch}\n`;
       text += `⚡ *هل يوجد ألم:* ${pain}\n`;
       if (notes.trim() !== "") {
         text += `📝 *ملاحظات:* ${notes}\n`;
