@@ -734,17 +734,15 @@
             <p class="text-slate-600 text-xs sm:text-sm">قم بتحديد التاريخ والوقت المناسب وسنقوم باستلام طلبك عبر الإيميل وتأكيده معك.</p>
           </div>
       <!-- This is Link Sned your Gmail -->
-          <div id="Send_gmail">
-          <!-- FormSubmit Email Form -->
-           <!-- <form action="https://formsubmit.co/dr.wes.teeth@email.com" method="POST"> -->
-       <form action="https://formsubmit.co/dr.wes.teeth@gmail.com" method="POST" class="space-y-4">
+        <div id="Send_gmail">
+   <!-- حاوية رسائل التنبيه (تظهر ديناميكياً عند الإرسال) -->
+<div id="formAlert" class="hidden mb-4 p-4 rounded-xl text-sm font-bold transition-all"></div>
+
+<form id="bookingForm" action="https://formsubmit.co/ajax/dr.wes.teeth@gmail.com" method="POST" class="space-y-4">
     <!-- إعدادات FormSubmit المخفية -->
     <input type="hidden" name="_subject" value="طلب حجز موعد جديد - عيادات السروري">
     <input type="hidden" name="_template" value="table">
     <input type="hidden" name="_captcha" value="false">
-    
-    <!-- خياري: صفحة توجيه بعد الإرسال بنجاح (يمكنك تغيير الرابط لرابط موقعك) -->
-    <!-- <input type="hidden" name="_next" value="https://yourwebsite.com/thanks.html"> -->
 
     <!-- اسم المريض وايميل المريض -->
     <div class="grid sm:grid-cols-2 gap-4">
@@ -834,9 +832,9 @@
     </div>
 
     <!-- زر الإرسال -->
-    <button type="submit" class="w-full bg-teal hover:bg-cyan-600 text-white font-bold py-4 rounded-xl transition-all shadow-md flex items-center justify-center gap-2 mt-4">
+    <button type="submit" id="submitBtn" class="w-full bg-teal hover:bg-cyan-600 text-white font-bold py-4 rounded-xl transition-all shadow-md flex items-center justify-center gap-2 mt-4 disabled:opacity-50">
         <i class="fa-solid fa-paper-plane"></i>
-        <span>إرسال طلب الحجز</span>
+        <span id="btnText">إرسال طلب الحجز</span>
     </button>
 </form>
 <!-- End Send To gmail -->

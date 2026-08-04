@@ -131,4 +131,56 @@
       isImg1Visible = !isImg1Visible;
     }, 5000); 
   });
- 
+/*===========’Show  Message Send Email Send-Sucessful -> Show Message To Show To-Page   ================ */
+document.addEventListener('DOMContentLoaded', function () {
+    const bookingForm = document.getElementById('bookingForm');
+    const alertBox = document.getElementById('formAlert');
+    const submitBtn = document.getElementById('submitBtn');
+    const btnText = document.getElementById('btnText');
+
+    if (!bookingForm) return;
+
+    bookingForm.addEventListener('submit', function (e) {
+        e.preventDefault(); // منع إعادة تحميل الصفحة التقليدي
+
+        // إخفاء وإعادة ضبط مربع التنبيهات
+        alertBox.classList.add('hidden');
+        alertBox.className = 'hidden mb-4 p-4 rounded-xl text-sm font-bold transition-all';
+
+        // تغيير حالة الزر أثناء معالجة الطلب
+        submitBtn.disabled = true;
+        btnText.textContent = 'جاري إرسال الطلب...';
+
+        // إرسال البيانات عبر API باستخدام Fetch
+        fetch(bookingForm.action, {
+            method: 'POST',
+            body: new FormData(bookingForm),
+            headers: {
+                'Accept': 'application/json'
+            }
+        })
+        .then(response => {
+            if (response.ok) {
+                // في حالة نجاح الإرسال
+                alertBox.textContent = '✓ تم إرسال طلب الحجز بنجاح! سنتواصل معك قريباً لتأكيد الموعد.';
+                alertBox.classList.remove('hidden');
+                alertBox.classList.add('bg-emerald-100', 'text-emerald-800', 'border', 'border-emerald-300');
+                
+                bookingForm.reset(); // تفريغ الخانات بعد الإرسال
+            } else {
+                throw new Error('حدثت مشكلة أثناء الإرسال');
+            }
+        })
+        .catch(error => {
+            // في حالة حدث خرد/فشل بالإرسال
+            alertBox.textContent = '✕ عذراً، تعذر إرسال الطلب حالياً. يرجى التأكد من اتصال الإنترنت أو المحاولة لاحقاً.';
+            alertBox.classList.remove('hidden');
+            alertBox.classList.add('bg-red-100', 'text-red-800', 'border', 'border-red-300');
+        })
+        .finally(() => {
+            // إعادة الزر لوضعه الطبيعي
+            submitBtn.disabled = false;
+            btnText.textContent = 'إرسال طلب الحجز';
+        });
+    });
+});
